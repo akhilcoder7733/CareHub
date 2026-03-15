@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareHub - Complete Care Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a24;
+            --bg-elevated: #22222e;
+            --text-primary: #f0f0f5;
+            --text-secondary: #9898a6;
+            --text-muted: #6b6b78;
+            --accent-teal: #14b8a6;
+            --accent-teal-light: #2dd4bf;
+            --accent-rose: #f43f5e;
+            --accent-amber: #f59e0b;
+            --accent-violet: #8b5cf6;
+            --accent-sky: #0ea5e9;
+            --accent-emerald: #10b981;
+            --border-color: #2a2a38;
+            --glow-teal: rgba(20, 184, 166, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Animated Background */
+        .bg-animated {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-gradient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.4;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent-teal) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--accent-violet) 0%, transparent 70%);
+            bottom: -150px;
+            left: -150px;
+            animation-delay: -7s;
+        }
+
+        .orb-3 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--accent-rose) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -14s;
+            opacity: 0.2;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(30px, -30px) scale(1.05); }
+            50% { transform: translate(-20px, 20px) scale(0.95); }
+            75% { transform: translate(20px, 30px) scale(1.02); }
+        }
+
+        /* Grid Pattern */
+        .grid-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: -1;
+        }
+
+        /* Material UI Style Card */
+        .mui-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mui-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-teal), var(--accent-violet));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .mui-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .mui-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 60px var(--glow-teal);
+            border-color: rgba(20, 184, 166, 0.3);
+        }
+
+        /* Navigation Pills */
+        .nav-pill {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            padding: 10px 20px;
+            border-radius: 100px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .nav-pill:hover, .nav-pill.active {
+            background: var(--accent-teal);
+            border-color: var(--accent-teal);
+            color: var(--bg-primary);
+            transform: scale(1.05);
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            animation: fadeSlideIn 0.5s ease forwards;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Progress Steps */
+        .step-indicator {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            background: var(--bg-elevated);
+            border: 2px solid var(--border-color);
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .step-indicator.completed {
+            background: var(--accent-teal);
+            border-color: var(--accent-teal);
+            color: var(--bg-primary);
+        }
+
+        .step-line {
+            width: 2px;
+            height: 40px;
+            background: var(--border-color);
+            margin-left: 19px;
+        }
+
+        .step-line.completed {
+            background: var(--accent-teal);
+        }
+
+        /* Tip Cards */
+        .tip-card {
+            background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-card) 100%);
+            border-left: 3px solid var(--accent-amber);
+            padding: 16px 20px;
+            border-radius: 0 12px 12px 0;
+            margin: 12px 0;
+        }
+
+        .warning-card {
+            border-left-color: var(--accent-rose);
+        }
+
+        .success-card {
+            border-left-color: var(--accent-emerald);
+        }
+
+        /* Product Tags */
+        .product-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-elevated);
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+        }
+
+        .product-tag:hover {
+            background: var(--accent-teal);
+            color: var(--bg-primary);
+            border-color: var(--accent-teal);
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-teal);
+        }
+
+        /* Accordion */
+        .accordion-header {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-header:hover {
+            background: var(--bg-elevated);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .accordion-content.open {
+            max-height: 2000px;
+        }
+
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-header.open .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Button Styles */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-teal) 0%, var(--accent-teal-light) 100%);
+            color: var(--bg-primary);
+            padding: 12px 28px;
+            border-radius: 100px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px var(--glow-teal);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--glow-teal);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            padding: 12px 28px;
+            border-radius: 100px;
+            font-weight: 500;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-teal);
+            color: var(--accent-teal);
+        }
+
+        /* Icon Container */
+        .icon-container {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* Frequency Badge */
+        .frequency-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-pills-container {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+            .nav-pills-container::-webkit-scrollbar {
+                display: none;
+            }
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Floating particles */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: particleFloat 15s infinite ease-in-out;
+        }
+
+        @keyframes particleFloat {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-100px) translateX(50px); }
+            50% { transform: translateY(-50px) translateX(-30px); }
+            75% { transform: translateY(-150px) translateX(20px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animated">
+        <div class="bg-gradient-orb orb-1"></div>
+        <div class="bg-gradient-orb orb-2"></div>
+        <div class="bg-gradient-orb orb-3"></div>
+    </div>
+    <div class="grid-pattern"></div>
+
+    <!-- Floating Particles -->
+    <div id="particles"></div>
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-opacity-80" style="background: rgba(10, 10, 15, 0.8); border-bottom: 1px solid var(--border-color);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, var(--accent-teal), var(--accent-violet));">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--bg-primary);">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold">CareHub</span>
+                </div>
+                <nav class="hidden md:flex items-center gap-6">
+                    <a href="#routines" class="text-sm hover:text-teal-400 transition-colors">Routines</a>
+                    <a href="#tips" class="text-sm hover:text-teal-400 transition-colors">Tips</a>
+                    <a href="#products" class="text-sm hover:text-teal-400 transition-colors">Products</a>
+                    <button class="btn-primary text-sm">Get Started</button>
+                </nav>
+                <button class="md:hidden p-2" id="mobileMenuBtn" aria-label="Menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="fixed inset-0 z-40 hidden" id="mobileMenu" style="background: rgba(10, 10, 15, 0.95);">
+        <div class="flex flex-col items-center justify-center h-full gap-8">
+            <a href="#routines" class="text-2xl font-medium">Routines</a>
+            <a href="#tips" class="text-2xl font-medium">Tips</a>
+            <a href="#products" class="text-2xl font-medium">Products</a>
+            <button class="btn-primary mt-4">Get Started</button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center pt-16 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style="background: var(--bg-card); border: 1px solid var(--border-color);">
+                        <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+                        <span class="text-sm" style="color: var(--text-secondary);">Your Complete Care Companion</span>
+                    </div>
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                        Elevate Your
+                        <span class="block" style="background: linear-gradient(135deg, var(--accent-teal), var(--accent-violet)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Self-Care Journey</span>
+                    </h1>
+                    <p class="text-lg mb-8 max-w-lg" style="color: var(--text-secondary);">
+                        Discover comprehensive routines, expert tips, and personalized guidance for face, hair, body, and holistic wellness. Transform your daily habits into rituals of self-love.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button class="btn-primary">Explore Routines</button>
+                        <button class="btn-secondary">Watch Tutorial</button>
+                    </div>
+                    <div class="flex items-center gap-8 mt-12">
+                        <div>
+                            <div class="text-3xl font-bold" style="color: var(--accent-teal);">50+</div>
+                            <div class="text-sm" style="color: var(--text-muted);">Care Routines</div>
+                        </div>
+                        <div class="w-px h-12" style="background: var(--border-color);"></div>
+                        <div>
+                            <div class="text-3xl font-bold" style="color: var(--accent-teal);">200+</div>
+                            <div class="text-sm" style="color: var(--text-muted);">Expert Tips</div>
+                        </div>
+                        <div class="w-px h-12" style="background: var(--border-color);"></div>
+                        <div>
+                            <div class="text-3xl font-bold" style="color: var(--accent-teal);">15</div>
+                            <div class="text-sm" style="color: var(--text-muted);">Categories</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal relative" style="animation-delay: 0.2s;">
+                    <div class="relative">
+                        <!-- Hero Card Stack -->
+                        <div class="absolute -top-4 -left-4 w-full h-full mui-card opacity-30 transform rotate-3"></div>
+                        <div class="absolute -top-2 -left-2 w-full h-full mui-card opacity-50 transform rotate-1.5"></div>
+                        <div class="mui-card p-8 relative">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="icon-container" style="background: linear-gradient(135deg, rgba(20, 184, 166, 0.2), rgba(139, 92, 246, 0.2));">
+                                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--accent-teal);">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold">Daily Routine Progress</h3>
+                                    <p class="text-sm" style="color: var(--text-muted);">Morning care completed</p>
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm">Face Care</span>
+                                    <span class="text-sm font-medium" style="color: var(--accent-teal);">100%</span>
+                                </div>
+                                <div class="h-2 rounded-full overflow-hidden" style="background: var(--bg-elevated);">
+                                    <div class="h-full rounded-full" style="width: 100%; background: linear-gradient(90deg, var(--accent-teal), var(--accent-violet));"></div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm">Hair Care</span>
+                                    <span class="text-sm font-medium" style="color: var(--accent-teal);">75%</span>
+                                </div>
+                                <div class="h-2 rounded-full overflow-hidden" style="background: var(--bg-elevated);">
+                                    <div class="h-full rounded-full" style="width: 75%; background: linear-gradient(90deg, var(--accent-teal), var(--accent-violet));"></div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm">Body Care</span>
+                                    <span class="text-sm font-medium" style="color: var(--accent-teal);">40%</span>
+                                </div>
+                                <div class="h-2 rounded-full overflow-hidden" style="background: var(--bg-elevated);">
+                                    <div class="h-full rounded-full" style="width: 40%; background: linear-gradient(90deg, var(--accent-teal), var(--accent-violet));"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Section -->
+    <section id="routines" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-12 reveal">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold mb-4">Complete Care Categories</h2>
+                <p class="max-w-2xl mx-auto" style="color: var(--text-secondary);">Explore our comprehensive guides for every aspect of your personal care routine</p>
+            </div>
+
+            <!-- Navigation Pills -->
+            <div class="nav-pills-container flex gap-3 mb-12 pb-4 reveal" style="animation-delay: 0.1s;">
+                <button class="nav-pill active" data-tab="face">Face Care</button>
+                <button class="nav-pill" data-tab="hair">Hair Care</button>
+                <button class="nav-pill" data-tab="skin">Skin Care</button>
+                <button class="nav-pill" data-tab="body">Body Care</button>
+                <button class="nav-pill" data-tab="oral">Oral Care</button>
+                <button class="nav-pill" data-tab="eye">Eye Care</button>
+                <button class="nav-pill" data-tab="hand">Hand & Nail</button>
+                <button class="nav-pill" data-tab="foot">Foot Care</button>
+                <button class="nav-pill" data-tab="lip">Lip Care</button>
+                <button class="nav-pill" data-tab="beard">Beard Care</button>
+                <button class="nav-pill" data-tab="hygiene">Hygiene</button>
+                <button class="nav-pill" data-tab="sleep">Sleep Care</button>
+                <button class="nav-pill" data-tab="mental">Mental Wellness</button>
+                <button class="nav-pill" data-tab="sun">Sun Protection</button>
+                <button class="nav-pill" data-tab="antiaging">Anti-Aging</button>
+            </div>
+
+            <!-- Tab Contents -->
+            <div id="tabContents">
+                <!-- Face Care Tab -->
+                <div class="tab-content active" id="face-content">
+                    <div class="grid lg:grid-cols-3 gap-8">
+                        <!-- Main Content -->
+                        <div class="lg:col-span-2 space-y-6">
+                            <!-- Morning Routine -->
+                            <div class="mui-card p-6 reveal">
+                                <div class="flex items-center gap-4 mb-6">
+                                    <div class="icon-container" style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(245, 158, 11, 0.1));">
+                                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--accent-amber);">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-xl font-semibold">Morning Face Care Routine</h3>
+                                        <span class="frequency-badge" style="background: rgba(245, 158, 11, 0.2); color: var(--accent-amber);">
+                                            <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"></path></svg>
+                                            5-7 minutes
+                                        </span>
+                                    </div>
+                                </div>
+                                
+                                <div class="space-y-4">
+                                    <div class="flex gap-4">
+                                        <div class="flex flex-col items-center">
+                                            <div class="step-indicator completed">1</div>
+                                            <div class="step-line"></div>
+                                        </div>
+                                        <div class="flex-1 pb-8">
+                                            <h4 class="font-medium mb-2">Gentle Cleansing</h4>
+                                            <p class="text-sm mb-3" style="color: var(--text-secondary);">Start with a gentle cleanser suitable for your skin type. Use lukewarm water and massage in circular motions for 60 seconds to remove overnight oils and impurities.</p>
+                                            <div class="flex flex-wrap gap-2">
+                                                <span class="product-tag">Gentle Cleanser</span>
+                                                <span class="product-tag">Lukewarm Water</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex gap-4">
+                                        <div class="flex flex-col items-center">
+                                            <div class="step-indicator">2</div>
+                                            <div class="step-line"></div>
+                                        </div>
+                                        <div class="flex-1 pb-8">
+                                            <h4 class="font-medium mb-2">Toner Application</h4>
+                                            <p class="text-sm mb-3" style="color: var(--text-secondary);">Apply toner to balance skin pH and prep for serums. Use a cotton pad or pat directly with clean hands. Choose alcohol-free formulas for dry skin.</p>
+                                            <div class="flex flex-wrap gap-2">
+                                                <span class="product-tag">Hydrating Toner</span>
+                                                <span class="product-tag">Cotton Pad</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex gap-4">
+                                        <div class="flex flex-col items-center">
+                                            <div class="step-indicator">3</div>
+                                            <div class="step-line"></div>
+                                        </div>
+                                        <div class="flex-1 pb-8">
+                                            <h4 class="font-medium mb-2">Serum Treatment</h4>
+                                            <p class="text-sm mb-3" style="color: var(--text-secondary);">Apply targeted serums while skin is still damp from toner. Vitamin C serum is ideal for morning routines to protect against environmental damage.</p>
+                                            <div class="flex flex-wrap gap-2">
+                                                <span class="product-tag">Vitamin C Serum</span>
+                                                <span class="product-tag">Hyaluronic Acid</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex gap-4">
+                                        <div class="flex flex-col items-center">
+                                            <div class="step-indicator">4</div>
+                                            <div class="step-line"></div>
+                                        </div>
+                                        <div class="flex-1 pb-8">
+                                            <h4 class="font-medium mb-2">Eye Cream</h4>
+                                            <p class="text-sm mb-3" style="color: var(--text-secondary);">Gently tap eye cream around the orbital bone using your ring finger. Start from the inner corner and move outward. Avoid pulling the delicate skin.</p>
+                                            <div class="flex flex-wrap gap-2">
+                                                <span class="product-tag">Caffeine Eye Cream</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex gap-4">
+                                        <div class="flex flex-col items-center">
+                                            <div class="step-indicator">5</div>
+                                        </div>
+                                        <div class="flex-1">
+                                            <h4 class="font-medium mb-2">Moisturizer & SPF</h4>
+                                            <p class="text-sm mb-3" style="color: var(--text-secondary);">Lock in hydration with a lightweight moisturizer, then apply broad-spectrum SPF 30+ as the final step. Wait 2 minutes between products for proper absorption.</p>
+                                            <div class="flex flex-wrap gap-2">
+                                                <span class="product-tag">Lightweight Moisturizer</span>
+                                                <span class="product-tag">SPF 30+</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Evening Routine -->
+                            <div class="mui-card p-6 reveal" style="animation-delay: 0.1s;">
+                                <div class="flex items-center gap-4 mb-6">
+                                    <div class="icon-container" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(139, 92, 246, 0.1));">
+                                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--accent-violet);">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-xl font-semibold">Evening Face Care Routine</h3>
+                                        <span class="frequency-badge" style="background: rgba(139, 92, 246, 0.2); color: var(--accent-violet);">
+                                            <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"></path></svg>
+                                            8-10 minutes
+                                        </span>
+                                    </div>
+                                </div>
+                                
+                                <div class="space-y-4">
+                                    <div class="flex gap-4">
+                                        <div class="flex flex-col items-center">
+                                            <div class="step-indicator completed">1</div>
+                                            <div class="step-line"></div>
+                                        </div>
+                                        <div class="flex-1 pb-8">
+                                            <h4 class="font-medium mb-2">Double Cleansing</h4>
+                                            <p class="text-sm mb-3" style="color: var(--text-secondary);">Start with an oil-based cleanser to dissolve makeup and sunscreen, then follow with a water-based cleanser to remove sweat and impurities. This two-step method ensures thorough cleaning.</p>
+                                            <div class="flex flex-wrap gap-2">
+                                                <span class="product-tag">Oil Cleanser</span>
+                                                <span class="product-tag">Foam Cleanser</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex gap-4">
+                                        <div class="flex flex-col items-center">
+                                            <div class="step-indicator">2</div>
+                                            <div class="step-line"></div>
+                                        </div>
+                                        <div class="flex-1 pb-8">
+                                            <h4 class="font-medium mb-2">Exfoliation (2-3x/week)</h4>
+                                            <p class="text-sm mb-3" style="color: var(--text-secondary);">Use a chemical exfoliant with AHAs or BHAs to remove dead skin cells. Start with lower concentrations and gradually increase frequency. Never exfoliate irritated skin.</p>
+                                            <div class="flex flex-wrap gap-2">
+                                                <span class="product-tag">AHA/BHA Toner</span>
+                                                <span class="product-tag">Exfoliating Pad</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex gap-4">
+                                        <div class="flex flex-col items-center">
+                                            <div class="step-indicator">3</div>
+                                        </div>
+                                        <div class="flex-1">
+                                            <h4 class="font-medium mb-2">Night Treatment</h4>
+                                            <p class="text-sm mb-3" style="color: var(--text-secondary);">Apply retinol or treatment serums for cell turnover. Follow with a richer night cream to seal in moisture. Wait 10-15 minutes after applying retinol before layering other products.</p>
+                                            <div class="flex flex-wrap gap-2">
+                                                <span class="product-tag">Retinol Serum</span>
+                                                <span class="product-tag">Night Cream</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sidebar -->
+                        <div class="space-y-6">
+                            <!-- Tips Card -->
+                            <div class="mui-card p-6 reveal" style="animation-delay: 0.2s;">
+                                <h3 class="font-semibold mb-4 flex items-center gap-2">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--accent-amber);">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                                    </svg>
+                                    Pro Tips
+                                </h3>
+                                <div class="tip-card">
+                                    <p class="text-sm"><strong>Water Temperature:</strong> Always use lukewarm water. Hot water strips natural oils, while cold water doesn't cleanse effectively.</p>
+                                </div>
+                                <div class="tip-card warning-card">
+                                    <p class="text-sm"><strong>Avoid:</strong> Don't skip SPF even on cloudy days. UV rays penetrate clouds and cause up to 80% of visible aging.</p>
+                                </div>
+                                <div class="tip-card success-card">
+                                    <p class="text-sm"><strong>Best Practice:</strong> Apply products from thinnest to thickest consistency for optimal absorption.</p>
+                                </div>
+                            </div>
+
+                            <!-- Skin Types -->
+                            <div class="mui-card p-6 reveal" style="animation-delay: 0.3s;">
+                                <h3 class="font-semibold mb-4">Know Your Skin Type</h3>
+                                <div class="space-y-3">
+                                    <div class="flex items-center gap-3 p-3 rounded-xl" style="background: var(--bg-elevated);">
+                                        <div class="w-3 h-3 rounded-full" style="background: var(--accent-teal);"></div>
+                                        <div>
+                                            <p class="text-sm font-medium">Oily</p>
+                                            <p class="text-xs" style="color: var(--text-muted);">Shiny, enlarged pores</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-3 p-3 rounded-xl" style="background: var(--bg-elevated);">
+                                        <div class="w-3 h-3 rounded-full" style="background: var(--accent-rose);"></div>
+                                        <div>
+                                            <p class="text-sm font-medium">Dry</p>
+                                            <p class="text-xs" style="color: var(--text-muted);">Tight, flaky patches</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-3 p-3 rounded-xl" style="background: var(--bg-elevated);">
+                                        <div class="w-3 h-3 rounded-full" style="background: var(--accent-amber);"></div>
+                                        <div>
+                                            <p class="text-sm font-medium">Combination</p>
+                                            <p class="text-xs" style="color: var(--text-muted);">Oily T-zone, dry cheeks</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-3 p-3 rounded-xl" style="background: var(--bg-elevated);">
+                                        <div class="w-3 h-3 rounded-full" style="background: var(--accent-violet);"></div>
+                                        <div>
+                                            <p class="text-sm font-medium">Sensitive</p>
+                                            <p class="text-xs" style="color: var(--text-muted);">Easily irritated, reactive</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hair Care Tab -->
+                <div class="tab-content" id="hair-content">
+                    <div class="grid lg:grid-cols-3 gap-8">
+                        <div class="lg:col-span-2 space-y-6">
+                            <div class="mui-card p-6 reveal">
+                                <div class="flex items-center gap-4 mb-6">
+                                    <div class="icon-container" style="background: linear-gradient(135deg, rgba(20, 184, 166, 0.2), rgba(20, 184, 166, 0.1));">
+                                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--accent-teal);">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-xl font-semibold">Complete Hair Care Routine</h3>
+                                        <span class="frequency-badge" style="background: rgba(20, 184, 166, 0.2); color: var(--accent-teal);">
+                                            Weekly Schedule
+                                        </span>
+                                    </div>
+                                </div>
+                                
+                                <div class="grid sm:grid-cols-2 gap-4 mb-6">
+                                    <div class="p-4 rounded-xl" style="background: var(--bg-elevated);">
+                                        <h4 class="font-medium mb-2 text-teal-400">Daily Care</h4>
+                                        <ul class="text-sm space-y-2" style="color: var(--text-secondary);">
+                                            <li>Gentle brushing from ends to roots</li>
+                                            <li>Apply leave-in conditioner if needed</li>
+                                            <li>Protect hair while sleeping (silk pillowcase)</li>
+                                            <li>Avoid touching hair throughout the day</li>
+                                        </ul>
+                                    </div>
+                                    <div class="p-4 rounded-xl" style="background: var(--bg-elevated);">
+                                        <h4 class="font-medium mb-2 text-violet-400">Wash Day (2-3x/week)</h4>
+                                        <ul class="text-sm space-y-2" style="color: var(--text-secondary);">
+                                            <li>Pre-wash oil treatment (30 min)</li>
+                                            <li>Scalp massage during shampoo</li>
+                                            <li>Conditioner from mid-length to ends</li>
+                                            <li>Cool water rinse for shine</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <h4 class="font-medium mb-4">Step-by-Step Wash Routine</h4>
+                                <div class="space-y-4">
+                                    <div class="flex gap-4">
+                                        <div class="flex flex-col items-center">
+                                            <div class="step-indicator completed">1</div>
+                                            <div class="step-line"></div>
+                                        </div>
+                                        <div class="flex-1 pb-6">
+                                            <h5 class="font-medium">Pre-Wash Treatment</h5>
+                                            <p class="text-sm" style="color: var(--text-secondary);">Apply warm oil (coconut, argan, or jojoba) to scalp and hair lengths. Massage for 5 minutes and leave for 30-60 minutes before washing.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-4">
+                                        <div class="flex flex-col items-center">
+                                            <div class="step-indicator">2</div>
+                                            <div class="step-line"></div>
+                                        </div>
+                                        <div class="flex-1 pb-6">
+                                            <h5 class="font-medium">Shampoo Application</h5>
+                                            <p class="text-sm" style="color: var(--text-secondary);">Focus shampoo on the scalp. Use fingertips (not nails) to massage in circular motions. A second lather may be needed for heavy product buildup.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-4">
+                                        <div class="flex flex-col items-center">
+                                            <div class="step-indicator">3</div>
+                                            <div class="step-line"></div>
+                                        </div>
+                                        <div class="flex-1 pb-6">
+                                            <h5 class="font-medium">Deep Conditioning</h5>
+                                            <p class="text-sm" style="color: var(--text-secondary);">Apply conditioner from ear level to ends. For deep treatment, apply heat cap and leave for 15-20 minutes. Rinse with cool water.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-4">
+                                        <div class="flex flex-col items-center">
+                                            <div class="step-indicator">4</div>
+                                        </div>
+                                        <div class="flex-1">
+                                            <h5 class="font-medium">Post-Wash Care</h5>
+                                            <p class="text-sm" style="color: var(--text-secondary);">Gently squeeze excess water. Apply leave-in conditioner and detangle with wide-tooth comb. Air dry or use diffuser on low heat.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Hair Type Guide -->
+                            <div class="mui-card p-6 reveal" style="animation-delay: 0.1s;">
+                                <h3 class="font-semibold mb-4">Hair Type Specific Care</h3>
+                                <div class="grid sm:grid-cols-3 gap-4">
+                                    <div class="p-4 rounded-xl border" style="border-color: var(--border-color);">
+                                        <div class="text-2xl mb-2">Straight</div>
+                                        <p class="text-xs mb-3" style="color: var(--text-muted);">Type 1</p>
+                                        <ul class="text-xs space-y-1" style="color: var(--text-secondary);">
+                                            <li>Wash every 2-3 days</li>
+                                            <li>Use volumizing products</li>
+                                            <li>Avoid heavy oils</li>
+                                        </ul>
+                                    </div>
+                                    <div class="p-4 rounded-xl border" style="border-color: var(--border-color);">
+                                        <div class="text-2xl mb-2">Wavy</div>
+                                        <p class="text-xs mb-3" style="color: var(--text-muted);">Type 2</p>
+                                        <ul class="text-xs space-y-1" style="color: var(--text-secondary);">
+                                            <li>Enhance with mousse</li>
+                                            <li>Pineapple at night</li>
+                                            <li>Scrunch while damp</li>
+                                        </ul>
+                                    </div>
+                                    <div class="p-4 rounded-xl border" style="border-color: var(--border-color);">
+                                        <div class="text-2xl mb-2">Curly</div>
+                                        <p class="text-xs mb-3" style="color: var(--text-muted);">Type 3-4</p>
+                                        <ul class="text-xs space-y-1" style="color: var(--text-secondary);">
+                                            <li>Co-wash between shampoos</li>
+                                            <li>LOC method for moisture</li>
+                                            <li>Detangle when wet only</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div class="mui-card p-6 reveal" style="animation-delay: 0.2s;">
+                                <h3 class="font-semibold mb-4">Common Hair Problems</h3>
+                                <div class="space-y-3">
+                                    <div class="accordion-header p-3 rounded-xl flex items-center justify-between" style="background: var(--bg-elevated);">
+                                        <span class="text-sm font-medium">Hair Loss & Thinning</span>
+                                        <svg class="w-4 h-4 accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="accordion-content px-3">
+                                        <div class="pb-4 text-sm" style="color: var(--text-secondary);">
+                                            <p class="mb-2">Solutions include:</p>
+                                            <ul class="list-disc pl-4 space-y-1">
+                                                <li>Scalp massage with rosemary oil</li>
+                                                <li>Biotin supplements (consult doctor)</li>
+                                                <li>Reduce heat styling</li>
+                                                <li>Use gentle, sulfate-free products</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="accordion-header p-3 rounded-xl flex items-center justify-between" style="background: var(--bg-elevated);">
+                                        <span class="text-sm font-medium">Dry & Damaged Hair</span>
+                                        <svg class="w-4 h-4 accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="accordion-content px-3">
+                                        <div class="pb-4 text-sm" style="color: var(--text-secondary);">
+                                            <p class="mb-2">Repair strategies:</p>
+                                            <ul class="list-disc pl-4 space-y-1">
+                                                <li>Weekly deep conditioning masks</li>
+                                                <li>Protein treatments monthly</li>
+                                                <li>Trim split ends every 6-8 weeks</li>
+                                                <li>Sleep on silk pillowcase</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="accordion-header p-3 rounded-xl flex items-center justify-between" style="background: var(--bg-elevated);">
+                                        <span class="text-sm font-medium">Oily Scalp</span>
+                                        <svg class="w-4 h-4 accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="accordion-content px-3">
+                                        <div class="pb-4 text-sm" style="color: var(--text-secondary);">
+                                            <p class="mb-2">Management tips:</p>
+                                            <ul class="list-disc pl-4 space-y-1">
+                                                <li>Don't over-wash (triggers more oil)</li>
+                                                <li>Use dry shampoo between washes</li>
+                                                <li>Apply conditioner to ends only</li>
+                                                <li>Clarify scalp weekly</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Other tabs would follow similar structure -->
+                <div class="tab-content" id="skin-content">
+                    <div class="mui-card p-8 text-center reveal">
+                        <div class="icon-container mx-auto mb-4" style="background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(14, 165, 233, 0.1));">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--accent-sky);">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-4">Full Body Skin Care</h3>
+                        <div class="grid sm:grid-cols-2 gap-6 text-left max-w-3xl mx-auto mt-6">
+                            <div class="p-4 rounded-xl" style="background: var(--bg-elevated);">
+                                <h4 class="font-medium mb-3 text-sky-400">Daily Body Care</h4>
+                                <ul class="text-sm space-y-2" style="color: var(--text-secondary);">
+                                    <li>Shower with lukewarm water (10-15 min max)</li>
+                                    <li>Use gentle, pH-balanced body wash</li>
+                                    <li>Pat dry - don't rub</li>
+                                    <li>Apply moisturizer to damp skin</li>
+                                    <li>Pay attention to dry areas (elbows, knees)</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 rounded-xl" style="background: var(--bg-elevated);">
+                                <h4 class="font-medium mb-3 text-rose-400">Weekly Treatments</h4>
+                                <ul class="text-sm space-y-2" style="color: var(--text-secondary);">
+                                    <li>Full body exfoliation (1-2x weekly)</li>
+                                    <li>Dry brushing before shower</li>
+                                    <li>Body mask or wrap</li>
+                                    <li>Self-tan application if desired</li>
+                                    <li>Nail and cuticle care</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 rounded-xl" style="background: var(--bg-elevated);">
+                                <h4 class="font-medium mb-3 text-amber-400">Seasonal Adjustments</h4>
+                                <ul class="text-sm space-y-2" style="color: var(--text-secondary);">
+                                    <li><strong>Winter:</strong> Heavier creams, humidifier</li>
+                                    <li><strong>Summer:</strong> Lighter lotions, extra SPF</li>
+                                    <li><strong>Fall:</strong> Transition products, repair damage</li>
+                                    <li><strong>Spring:</strong> Detox, lighter formulas</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 rounded-xl" style="background: var(--bg-elevated);">
+                                <h4 class="font-medium mb-3 text-emerald-400">Body Care Don'ts</h4>
+                                <ul class="text-sm space-y-2" style="color: var(--text-secondary);">
+                                    <li>Don't use hot water - damages skin barrier</li>
+                                    <li>Avoid harsh soaps with high pH</li>
+                                    <li>Don't skip post-shower moisturizer</li>
+                                    <li>Avoid scratching dry skin</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="body-content">
+                    <div class="grid lg:grid-cols-2 gap-6">
+                        <div class="mui-card p-6 reveal">
+                            <h3 class="font-semibold mb-4 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                </svg>
+                                Body Care Fundamentals
+                            </h3>
+                            <div class="space-y-4">
+                                <div class="p-4 rounded-xl" style="background: var(--bg-elevated);">
+                                    <h4 class="font-medium mb-2">Shower Routine</h4>
+                                    <p class="text-sm mb-2" style="color: var(--text-secondary);">Ideal shower duration: 5-10 minutes. Temperature should be lukewarm (98-105°F). Start with face and hair, work down to body.</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="product-tag">Body Wash</span>
+                                        <span class="product-tag">Loofah/Sponge</span>
+                                    </div>
+                                </div>
+                                <div class="p-4 rounded-xl" style="background: var(--bg-elevated);">
+                                    <h4 class="font-medium mb-2">Post-Shower Care</h4>
+                                    <p class="text-sm mb-2" style="color: var(--text-secondary);">Apply moisturizer within 3 minutes of toweling off. This locks in hydration when skin is most receptive.</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="product-tag">Body Lotion</span>
+                                        <span class="product-tag">Body Oil</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mui-card p-6 reveal" style="animation-delay: 0.1s;">
+                            <h3 class="font-semibold mb-4">Body Brushing Guide</h3>
+                            <p class="text-sm mb-4" style="color: var(--text-secondary);">Dry brushing stimulates lymphatic drainage, exfoliates, and improves circulation. Do before showering.</p>
+                            <div class="p-4 rounded-xl mb-4" style="background: var(--bg-elevated);">
+                                <h4 class="font-medium mb-3">Technique</h4>
+                                <ol class="text-sm space-y-2" style="color: var(--text-secondary);">
+                                    <li>1. Start at feet, brush upward toward heart</li>
+                                    <li>2. Use long, sweeping motions on limbs</li>
+                                    <li>3. Circular motions on joints and belly</li>
+                                    <li>4. Gentle pressure - skin should be pink, not red</li>
+                                    <li>5. Always brush toward lymph nodes</li>
+                                </ol>
+                            </div>
+                            <div class="tip-card warning-card">
+                                <p class="text-sm"><strong>Caution:</strong> Avoid on broken skin, sunburn, or sensitive areas. Not recommended for those with eczema or psoriasis.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="oral-content">
+                    <div class="mui-card p-8 reveal">
+                        <h3 class="text-xl font-semibold mb-6 text-center">Complete Oral Care Routine</h3>
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="p-5 rounded-xl" style="background: var(--bg-elevated);">
+                                <div class="icon-container mb-4" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.1));">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--accent-emerald);">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                                <h4 class="font-medium mb-3">Morning Routine</h4>
+                                <ul class="text-sm space-y-2" style="color: var(--text-secondary);">
+                                    <li>Floss first to loosen debris</li>
+                                    <li>Brush 2 minutes (30s per quadrant)</li>
+                                    <li>Use fluoride toothpaste</li>
+                                    <li>Scrape tongue</li>
+                                    <li>Mouthwash for 30 seconds</li>
+                                </ul>
+                            </div>
+                            <div class="p-5 rounded-xl" style="background: var(--bg-elevated);">
+                                <div class="icon-container mb-4" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(139, 92, 246, 0.1));">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--accent-violet);">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                                    </svg>
+                                </div>
+                                <h4 class="font-medium mb-3">Evening Routine</h4>
+                                <ul class="text-sm space-y-2" style="color: var(--text-secondary);">
+                                    <li>Wait 30 min after eating</li>
+                                    <li>Thorough flossing</li>
+                                    <li>Electric toothbrush preferred</li>
+                                    <li>Interdental brushes if needed</li>
+                                    <li>Alcohol-free mouthwash</li>
+                                </ul>
+                            </div>
+                            <div class="p-5 rounded-xl" style="background: var(--bg-elevated);">
+                                <div class="icon-container mb-4" style="background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(14, 165, 233, 0.1));">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--accent-sky);">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                    </svg>
+                                </div>
+                                <h4 class="font-medium mb-3">Weekly/Monthly</h4>
+                                <ul class="text-sm space-y-2" style="color: var(--text-secondary);">
+                                    <li>Replace brush every 3 months</li>
+                                    <li>Whitening treatment (if desired)</li>
+                                    <li>Dental checkup every 6 months</li>
+                                    <li>Professional cleaning</li>
+                                    <li>Check for any changes</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional tabs with abbreviated content -->
+                <div class="tab-content" id="eye-content">
+                    <div class="grid lg:grid-cols-2 gap-6">
+                        <div class="mui-card p-6 reveal">
+                            <h3 class="font-semibold mb-4">Eye Area Care</h3>
+                            <p class="text-sm mb-4" style="color: var(--text-secondary);">The skin around your eyes is the thinnest on your body, about 0.5mm thick. Special care is essential.</p>
+                            <div class="space-y-4">
+                                <div class="flex gap-4 items-start">
+                                    <div class="step-indicator completed text-sm">1</div>
+                                    <div>
+                                        <h5 class="font-medium text-sm">Morning Eye Care</h5>
+                                        <p class="text-xs" style="color: var(--text-muted);">Apply caffeine eye cream, gently tap from inner to outer corner. Use ring finger only.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4 items-start">
+                                    <div class="step-indicator text-sm">2</div>
+                                    <div>
+                                        <h5 class="font-medium text-sm">Evening Treatment</h5>
+                                        <p class="text-xs" style="color: var(--text-muted);">Use retinol eye cream (start 2x/week). Apply eye masks 1-2x weekly for extra hydration.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mui-card p-6 reveal" style="animation-delay: 0.1s;">
+                            <h3 class="font-semibold mb-4">Eye Health Tips</h3>
+                            <ul class="space-y-3 text-sm" style="color: var(--text-secondary);">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-teal-400">•</span>
+                                    20-20-20 rule: Every 20 minutes, look 20 feet away for 20 seconds
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-teal-400">•</span>
+                                    Get 7-9 hours sleep to reduce dark circles
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-teal-400">•</span>
+                                    Stay hydrated - dehydration causes sunken eyes
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-teal-400">•</span>
+                                    Wear UV-protective sunglasses outdoors
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-teal-400">•</span>
+                                    Remove all eye makeup before bed
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="hand-content">
+                    <div class="mui-card p-8 reveal">
+                        <h3 class="text-xl font-semibold mb-6 text-center">Hand & Nail Care</h3>
+                        <div class="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+                            <div class="p-5 rounded-xl" style="background: var(--bg-elevated);">
+                                <h4 class="font-medium mb-3 text-rose-400">Daily Hand Care</h4>
+                                <ul class="text-sm space-y-2" style="color: var(--text-secondary);">
+                                    <li>Apply hand cream after every wash</li>
+                                    <li>Use SPF on hands daily</li>
+                                    <li>Wear gloves for cleaning/dishes</li>
+                                    <li>Keep nails clean and dry</li>
+                                    <li>Push cuticles back gently after shower</li>
+                                </ul>
+                            </div>
+                            <div class="p-5 rounded-xl" style="background: var(--bg-elevated);">
+                                <h4 class="font-medium mb-3 text-amber-400">Weekly Nail Care</h4>
+                                <ul class="text-sm space-y-2" style="color: var(--text-secondary);">
+                                    <li>Trim nails straight across</li>
+                                    <li>File in one direction only</li>
+                                    <li>Apply cuticle oil daily</li>
+                                    <li>Use strengthening treatment</li>
+                                    <li>Give nails a break from polish</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="foot-content">
+                    <div class="mui-card p-8 reveal">
+                        <h3 class="text-xl font-semibold mb-6 text-center">Foot Care Routine</h3>
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="p-5 rounded-xl" style="background: var(--bg-elevated);">
+                                <h4 class="font-medium mb-3">Daily</h4>
+                                <ul class="text-sm space-y-2" style="color: var(--text-secondary);">
+                                    <li>Wash and dry thoroughly</li>
+                                    <li>Apply foot cream</li>
+                                    <li>Wear clean, breathable socks</li>
+                                    <li>Air out shoes between wears</li>
+                                </ul>
+                            </div>
+                            <div class="p-5 rounded-xl" style="background: var(--bg-elevated);">
+                                <h4 class="font-medium mb-3">Weekly</h4>
+                                <ul class="text-sm space-y-2" style="color: var(--text-secondary);">
+                                    <li>Soak feet 15-20 minutes</li>
+                                    <li>Exfoliate calluses gently</li>
+                                    <li>Trim toenails straight</li>
+                                    <li>Foot mask or treatment</li>
+                                </ul>
+                            </div>
+                            <div class="p-5 rounded-xl" style="background: var(--bg-elevated);">
+                                <h4 class="font-medium mb-3">Monthly</h4>
+                                <ul class="text-sm space-y-2" style="color: var(--text-secondary);">
+                                    <li>Professional pedicure</li>
+                                    <li>Deep exfoliation</li>
+                                    <li>Inspect for issues</li>
+                                    <li>Replace insoles if needed</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="lip-content">
+                    <div class="mui-card p-8 reveal">
+                        <h3 class="text-xl font-semibold mb-6 text-center">Lip Care Essentials</h3>
+                        <div class="max-w-2xl mx-auto">
+                            <div class="grid sm:grid-cols-2 gap-4 mb-6">
+                                <div class="p-4 rounded-xl" style="background: var(--bg-elevated);">
+                                    <h4 class="font-medium mb-2 text-rose-400">Morning Routine</h4>
+                                    <ul class="text-sm space-y-1" style="color: var(--text-secondary);">
+                                        <li>Gently exfoliate with damp cloth</li>
+                                        <li>Apply hydrating lip balm with SPF</li>
+                                        <li>Reapply throughout the day</li>
+                                    </ul>
+                                </div>
+                                <div class="p-4 rounded-xl" style="background: var(--bg-elevated);">
+                                    <h4 class="font-medium mb-2 text-violet-400">Evening Treatment</h4>
+                                    <ul class="text-sm space-y-1" style="color: var(--text-secondary);">
+                                        <li>Remove all lipstick/li>
+                                        <li>Apply thick lip mask or balm</li>
+                                        <li>Use overnight lip treatment</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="tip-card">
+                                <p class="text-sm"><strong>Pro Tip:</strong> Avoid licking your lips - saliva evaporates quickly and causes more dryness. Stay hydrated from within for naturally soft lips.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="beard-content">
+                    <div class="mui-card p-8 reveal">
+                        <h3 class="text-xl font-semibold mb-6 text-center">Beard Care Guide</h3>
+                        <div class="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+                            <div class="p-5 rounded-xl" style="background: var(--bg-elevated);">
+                                <h4 class="font-medium mb-3">Daily Care</h4>
+                                <ul class="text-sm space-y-2" style="color: var(--text-secondary);">
+                                    <li>Wash with beard shampoo (not regular soap)</li>
+                                    <li>Apply beard oil to damp beard</li>
+                                    <li>Brush or comb to distribute oil</li>
+                                    <li>Style with beard balm if desired</li>
+                                </ul>
+                            </div>
+                            <div class="p-5 rounded-xl" style="background: var(--bg-elevated);">
+                                <h4 class="font-medium mb-3">Weekly Maintenance</h4>
+                                <ul class="text-sm space-y-2" style="color: var(--text-secondary);">
+                                    <li>Exfoliate skin beneath beard</li>
+                                    <li>Deep condition with beard mask</li>
+                                    <li>Trim and shape edges</li>
+                                    <li>Clean and oil beard brush</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="hygiene-content">
+                    <div class="mui-card p-8 reveal">
+                        <h3 class="text-xl font-semibold mb-6 text-center">Personal Hygiene Essentials</h3>
+                        <div class="grid md:grid-cols-4 gap-4">
+                            <div class="p-4 rounded-xl text-center" style="background: var(--bg-elevated);">
+                                <div class="text-3xl mb-2">Shower</div>
+                                <p class="text-xs" style="color: var(--text-muted);">Daily, 5-10 min</p>
+                            </div>
+                            <div class="p-4 rounded-xl text-center" style="background: var(--bg-elevated);">
+                                <div class="text-3xl mb-2">Deodorant</div>
+                                <p class="text-xs" style="color: var(--text-muted);">Apply after shower</p>
+                            </div>
+                            <div class="p-4 rounded-xl text-center" style="background: var(--bg-elevated);">
+                                <div class="text-3xl mb-2">Clothes</div>
+                                <p class="text-xs" style="color: var(--text-muted);">Fresh daily</p>
+                            </div>
+                            <div class="p-4 rounded-xl text-center" style="background: var(--bg-elevated);">
+                                <div class="text-3xl mb-2">Bedding</div>
+                                <p class="text-xs" style="color: var(--text-muted);">Weekly wash</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 p-4 rounded-xl" style="background: var(--bg-elevated);">
+                            <h4 class="font-medium mb-3">Hygiene Checklist</h4>
+                            <div class="grid sm:grid-cols-2 gap-4 text-sm" style="color: var(--text-secondary);">
+                                <div>
+                                    <p class="font-medium text-white mb-1">Daily</p>
+                                    <ul class="space-y-1">
+                                        <li>• Shower or bath</li>
+                                        <li>• Brush teeth 2x</li>
+                                        <li>• Floss once</li>
+                                        <li>• Wear clean clothes</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-white mb-1">Weekly</p>
+                                    <ul class="space-y-1">
+                                        <li>• Trim nails</li>
+                                        <li>• Wash hair towels</li>
+                                        <li>• Clean phone screen</li>
+                                        <li>• Replace toothbrush head</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="sleep-content">
+                    <div class="mui-card p-8 reveal">
+                        <h3 class="text-xl font-semibold mb-6 text-center">Sleep Hygiene & Care</h3>
+                        <div class="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                            <div class="p-5 rounded-xl" style="background: var(--bg-elevated);">
+                                <h4 class="font-medium mb-3 text-violet-400">Evening Routine</h4>
+                                <ul class="text-sm space-y-2" style="color: var(--text-secondary);">
+                                    <li>No screens 1 hour before bed</li>
+                                    <li>Dim lights gradually</li>
+                                    <li>Room temp 65-68°F</li>
+                                    <li>Consistent bedtime</li>
+                                    <li>Relaxation exercises</li>
+                                </ul>
+                            </div>
+                            <div class="p-5 rounded-xl" style="background: var(--bg-elevated);">
+                                <h4 class="font-medium mb-3 text-sky-400">Sleep Environment</h4>
+                                <ul class="text-sm space-y-2" style="color: var(--text-secondary);">
+                                    <li>Blackout curtains</li>
+                                    <li>White noise machine</li>
+                                    <li>Quality mattress & pillows</li>
+                                    <li>Clean, fresh bedding</li>
+                                    <li>No electronics in bedroom</li>
+                                </ul>
+                            </div>
+                            <div class="p-5 rounded-xl" style="background: var(--bg-elevated);">
+                                <h4 class="font-medium mb-3 text-amber-400">Morning Routine</h4>
+                                <ul class="text-sm space-y-2" style="color: var(--text-secondary);">
+                                    <li>Consistent wake time</li>
+                                    <li>Natural light exposure</li>
+                                    <li>No snooze button</li>
+                                    <li>Hydrate first thing</li>
+                                    <li>Light stretching</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="mental-content">
+                    <div class="mui-card p-8 reveal">
+                        <h3 class="text-xl font-semibold mb-6 text-center">Mental Wellness Practices</h3>
+                        <div class="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+                            <div class="p-5 rounded-xl" style="background: var(--bg-elevated);">
+                                <h4 class="font-medium mb-3 text-teal-400">Daily Practices</h4>
+                                <ul class="text-sm space-y-2" style="color: var(--text-secondary);">
+                                    <li>5-10 min morning meditation</li>
+                                    <li>Gratitude journaling</li>
+                                    <li>30 min physical activity</li>
+                                    <li>Social connection</li>
+                                    <li>Screen-free time</li>
+                                </ul>
+                            </div>
+                            <div class="p-5 rounded-xl" style="background: var(--bg-elevated);">
+                                <h4 class="font-medium mb-3 text-rose-400">Stress Management</h4>
+                                <ul class="text-sm space-y-2" style="color: var(--text-secondary);">
+                                    <li>Deep breathing exercises</li>
+                                    <li>Progressive muscle relaxation</li>
+                                    <li>Nature walks</li>
+                                    <li>Creative hobbies</li>
+                                    <li>Professional support when needed</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="mt-6 tip-card success-card max-w-2xl mx-auto">
+                            <p class="text-sm"><strong>Remember:</strong> Mental wellness is just as important as physical care. It's okay to take breaks, set boundaries, and seek help when needed.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="sun-content">
+                    <div class="mui-card p-8 reveal">
+                        <h3 class="text-xl font-semibold mb-6 text-center">Sun Protection Guide</h3>
+                        <div class="max-w-3xl mx-auto">
+                            <div class="p-5 rounded-xl mb-6" style="background: var(--bg-elevated);">
+                                <h4 class="font-medium mb-3 text-amber-400">SPF Basics</h4>
+                                <div class="grid sm:grid-cols-3 gap-4 text-sm" style="color: var(--text-secondary);">
+                                    <div>
+                                        <p class="font-medium text-white">SPF 15</p>
+                                        <p>Blocks 93% of UVB rays</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-white">SPF 30</p>
+                                        <p>Blocks 97% of UVB rays</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-white">SPF 50+</p>
+                                        <p>Blocks 98%+ of UVB rays</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div class="p-4 rounded-xl" style="background: var(--bg-elevated);">
+                                    <h5 class="font-medium mb-2">Application Tips</h5>
+                                    <ul class="text-sm space-y-1" style="color: var(--text-secondary);">
+                                        <li>• Apply 15 min before sun exposure</li>
+                                        <li>• Use 1 oz (shot glass) for body</li>
+                                        <li>• Reapply every 2 hours</li>
+                                        <li>• Don't forget ears, hands, feet</li>
+                                    </ul>
+                                </div>
+                                <div class="p-4 rounded-xl" style="background: var(--bg-elevated);">
+                                    <h5 class="font-medium mb-2">Year-Round</h5>
+                                    <ul class="text-sm space-y-1" style="color: var(--text-secondary);">
+                                        <li>• Wear SPF even on cloudy days</li>
+                                        <li>• UV rays penetrate windows</li>
+                                        <li>• Snow reflects 80% of UV</li>
+                                        <li>• Seek shade 10am-4pm peak</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="antiaging-content">
+                    <div class="mui-card p-8 reveal">
+                        <h3 class="text-xl font-semibold mb-6 text-center">Anti-Aging Care</h3>
+                        <div class="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                            <div class="p-5 rounded-xl" style="background: var(--bg-elevated);">
+                                <h4 class="font-medium mb-3 text-violet-400">Top Ingredients</h4>
+                                <ul class="text-sm space-y-2" style="color: var(--text-secondary);">
+                                    <li><strong>Retinol:</strong> Cell turnover</li>
+                                    <li><strong>Vitamin C:</strong> Brightening</li>
+                                    <li><strong>Peptides:</strong> Collagen support</li>
+                                    <li><strong>Hyaluronic Acid:</strong> Hydration</li>
+                                    <li><strong>Niacinamide:</strong> Texture</li>
+                                </ul>
+                            </div>
+                            <div class="p-5 rounded-xl" style="background: var(--bg-elevated);">
+                                <h4 class="font-medium mb-3 text-teal-400">Lifestyle Factors</h4>
+                                <ul class="text-sm space-y-2" style="color: var(--text-secondary);">
+                                    <li>Sun protection daily</li>
+                                    <li>Quit smoking</li>
+                                    <li>Limit alcohol</li>
+                                    <li>Antioxidant-rich diet</li>
+                                    <li>Quality sleep</li>
+                                </ul>
+                            </div>
+                            <div class="p-5 rounded-xl" style="background: var(--bg-elevated);">
+                                <h4 class="font-medium mb-3 text-amber-400">Professional Options</h4>
+                                <ul class="text-sm space-y-2" style="color: var(--text-secondary);">
+                                    <li>Chemical peels</li>
+                                    <li>Microdermabrasion</li>
+                                    <li>Laser treatments</li>
+                                    <li>Microneedling</li>
+                                    <li>Consult dermatologist</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section id="tips" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold mb-4">Expert Care Tips</h2>
+                <p style="color: var(--text-secondary);">Professional advice for maintaining your best self</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="mui-card p-6 reveal">
+                    <div class="icon-container mb-4" style="background: linear-gradient(135deg, rgba(20, 184, 166, 0.2), rgba(20, 184, 166, 0.1));">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--accent-teal);">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold mb-2">Quick Morning Routine</h3>
+                    <p class="text-sm mb-4" style="color: var(--text-secondary);">Pressed for time? Even 3 minutes can make a difference. Cleanse, moisturize, and apply SPF for essential protection.</p>
+                    <span class="product-tag">Time-Saver</span>
+                </div>
+
+                <div class="mui-card p-6 reveal" style="animation-delay: 0.1s;">
+                    <div class="icon-container mb-4" style="background: linear-gradient(135deg, rgba(244, 63, 94, 0.2), rgba(244, 63, 94, 0.1));">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--accent-rose);">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold mb-2">Common Mistakes</h3>
+                    <p class="text-sm mb-4" style="color: var(--text-secondary);">Over-cleansing, skipping SPF, using too many actives at once, and not patch testing new products are frequent errors.</p>
+                    <span class="product-tag">Avoid</span>
+                </div>
+
+                <div class="mui-card p-6 reveal" style="animation-delay: 0.2s;">
+                    <div class="icon-container mb-4" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.1));">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--accent-emerald);">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold mb-2">Consistency is Key</h3>
+                    <p class="text-sm mb-4" style="color: var(--text-secondary);">Results take 4-6 weeks to appear. Stick with your routine and don't switch products too frequently.</p>
+                    <span class="product-tag">Patience</span>
+                </div>
+
+                <div class="mui-card p-6 reveal" style="animation-delay: 0.3s;">
+                    <div class="icon-container mb-4" style="background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(14, 165, 233, 0.1));">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--accent-sky);">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold mb-2">Layering Order</h3>
+                    <p class="text-sm mb-4" style="color: var(--text-secondary);">Apply products from thinnest to thickest: cleanser → toner → serum → moisturizer → SPF. Wait 1-2 min between steps.</p>
+                    <span class="product-tag">Technique</span>
+                </div>
+
+                <div class="mui-card p-6 reveal" style="animation-delay: 0.4s;">
+                    <div class="icon-container mb-4" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(139, 92, 246, 0.1));">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--accent-violet);">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold mb-2">Night Repair</h3>
+                    <p class="text-sm mb-4" style="color: var(--text-secondary);">Skin repairs itself at night. Use this time for active ingredients like retinol, peptides, and growth factors.</p>
+                    <span class="product-tag">Night Care</span>
+                </div>
+
+                <div class="mui-card p-6 reveal" style="animation-delay: 0.5s;">
+                    <div class="icon-container mb-4" style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(245, 158, 11, 0.1));">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--accent-amber);">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold mb-2">Internal Hydration</h3>
+                    <p class="text-sm mb-4" style="color: var(--text-secondary);">Drink 8 glasses of water daily. Hydrated skin starts from within. Limit caffeine and alcohol which dehydrate.</p>
+                    <span class="product-tag">Wellness</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t" style="border-color: var(--border-color);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, var(--accent-teal), var(--accent-violet));">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--bg-primary);">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </div>
+                        <span class="text-xl font-bold">CareHub</span>
+                    </div>
+                    <p class="text-sm" style="color: var(--text-muted);">Your comprehensive guide to personal care and wellness.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Categories</h4>
+                    <ul class="space-y-2 text-sm" style="color: var(--text-secondary);">
+                        <li><a href="#" class="hover:text-teal-400 transition-colors">Face Care</a></li>
+                        <li><a href="#" class="hover:text-teal-400 transition-colors">Hair Care</a></li>
+                        <li><a href="#" class="hover:text-teal-400 transition-colors">Body Care</a></li>
+                        <li><a href="#" class="hover:text-teal-400 transition-colors">Wellness</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Resources</h4>
+                    <ul class="space-y-2 text-sm" style="color: var(--text-secondary);">
+                        <li><a href="#" class="hover:text-teal-400 transition-colors">Product Guide</a></li>
+                        <li><a href="#" class="hover:text-teal-400 transition-colors">Skin Analysis</a></li>
+                        <li><a href="#" class="hover:text-teal-400 transition-colors">Routine Builder</a></li>
+                        <li><a href="#" class="hover:text-teal-400 transition-colors">Expert Advice</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Connect</h4>
+                    <ul class="space-y-2 text-sm" style="color: var(--text-secondary);">
+                        <li><a href="#" class="hover:text-teal-400 transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-teal-400 transition-colors">Contact</a></li>
+                        <li><a href="#" class="hover:text-teal-400 transition-colors">Newsletter</a></li>
+                        <li><a href="#" class="hover:text-teal-400 transition-colors">Community</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t text-center text-sm" style="border-color: var(--border-color); color: var(--text-muted);">
+                <p>CareHub - Comprehensive self-care guidance. For informational purposes only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize variables
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Create floating particles
+        function createParticles() {
+            if (prefersReducedMotion) return;
+            
+            const particlesContainer = document.getElementById('particles');
+            const colors = ['#14b8a6', '#8b5cf6', '#f43f5e', '#f59e0b'];
+            
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = Math.max(4, Math.random() * 8);
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.animationDelay = (Math.random() * 15) + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Tab Navigation
+        function initTabs() {
+            const navPills = document.querySelectorAll('.nav-pill');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            navPills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    const tabId = pill.getAttribute('data-tab');
+                    
+                    navPills.forEach(p => p.classList.remove('active'));
+                    pill.classList.add('active');
+                    
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.id === tabId + '-content') {
+                            content.classList.add('active');
+                        }
+                    });
+                });
+            });
+        }
+
+        // Accordion
+        function initAccordions() {
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+            
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const content = header.nextElementSibling;
+                    const isOpen = content.classList.contains('open');
+                    
+                    // Close all accordions
+                    document.querySelectorAll('.accordion-content').forEach(c => c.classList.remove('open'));
+                    document.querySelectorAll('.accordion-header').forEach(h => h.classList.remove('open'));
+                    
+                    // Open clicked if was closed
+                    if (!isOpen) {
+                        content.classList.add('open');
+                        header.classList.add('open');
+                    }
+                });
+            });
+        }
+
+        // Mobile Menu
+        function initMobileMenu() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+                
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+        }
+
+        // Scroll Reveal
+        function initScrollReveal() {
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        if (prefersReducedMotion) {
+                            entry.target.classList.add('visible');
+                        } else {
+                            setTimeout(() => {
+                                entry.target.classList.add('visible');
+                            }, index * 100);
+                        }
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            revealElements.forEach(el => observer.observe(el));
+        }
+
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            initTabs();
+            initAccordions();
+            initMobileMenu();
+            initScrollReveal();
+        });
+    </script>
+</body>
+</html>
